@@ -1,0 +1,202 @@
+/* src/index.css — Modern dark theme for Smart Expense Tracker */
+
+/* theme variables */
+:root{
+  --bg: #0f1720;
+  --panel: #111214;
+  --muted: #9aa3ad;
+  --text: #e6eef6;
+  --accent: #7c9cff;
+  --accent-2: #6ee7b7;
+  --danger: #ff6b6b;
+  --glass: rgba(255,255,255,0.03);
+  --glass-2: rgba(255,255,255,0.02);
+  --radius: 12px;
+  --card-padding: 14px;
+  --shadow: 0 6px 18px rgba(2,6,23,0.6);
+  --max-width: 1100px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI Mono";
+  --ui: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body,#root{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family:var(--ui);
+  background: linear-gradient(180deg, var(--bg) 0%, #0b0d10 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:28px;
+}
+
+/* layout container */
+.app-container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  width:100%;
+}
+
+/* header */
+header.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+header.app-header h1{
+  margin:0;
+  font-size:36px;
+  letter-spacing:-0.5px;
+  color:var(--text);
+  font-weight:700;
+}
+header.app-header .sub{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* card panels */
+.panel{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);
+  padding:var(--card-padding);
+  box-shadow:var(--shadow);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* filter bar */
+.filter-bar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.filter-bar input[type="text"],
+.filter-bar input[type="date"],
+.filter-bar select{
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:8px;
+  outline:none;
+  min-height:40px;
+}
+.filter-bar input::placeholder{ color:var(--muted) }
+
+/* buttons (primary & ghost) */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  border:0;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  transition:all .18s ease;
+  box-shadow:none;
+}
+.btn-primary{
+  background: linear-gradient(180deg,var(--accent), #4f75ff);
+  color:white;
+  box-shadow: 0 8px 24px rgba(79,117,255,0.14);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,0.04);
+}
+.btn-danger{
+  background: linear-gradient(180deg,var(--danger), #e04f4f);
+  color:white;
+}
+
+/* input & form */
+form.expense-form{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+form.expense-form input,
+form.expense-form select{
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:10px;
+  min-height:42px;
+}
+form.expense-form input[name="title"]{ min-width:200px; flex:1 1 200px; }
+form.expense-form input[name="amount"]{ width:120px; flex:0 0 120px; }
+form.expense-form input[name="date"]{ width:150px; }
+
+/* expense list */
+.expense-list{ list-style:none; padding:0; margin:0; display:block; }
+.expense-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  margin-bottom:10px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));
+  border:1px solid rgba(255,255,255,0.02);
+}
+.expense-meta{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.expense-title{ font-weight:700; color:var(--text); }
+.expense-category{
+  background: rgba(255,255,255,0.03);
+  padding:6px 10px;
+  border-radius:999px;
+  color:var(--muted);
+  font-size:13px;
+}
+.expense-amount{
+  font-weight:700;
+  color:var(--accent-2);
+  min-width:100px;
+  text-align:right;
+}
+
+/* small utilities */
+.row{ display:flex; gap:12px; align-items:center; }
+.col{ display:flex; flex-direction:column; gap:8px; }
+
+/* timeline wrapper small tweak (works with timeline.css) */
+.timeline-wrapper{
+  margin-top:12px;
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  padding:8px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* small responsive behavior */
+@media (max-width:900px){
+  header.app-header h1{ font-size:28px; }
+  .filter-bar{ gap:8px; }
+  form.expense-form{ gap:8px; }
+}
+
+/* micro interactions */
+.btn:hover{ transform:translateY(-2px); }
+.expense-item:hover{ transform:translateY(-2px); transition:transform .12s ease; }
+
+/* low-contrast details */
+.small-muted{ color:var(--muted); font-size:13px; }

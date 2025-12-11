@@ -1,0 +1,64 @@
+/* src/components/timeline.css
+   Modern theme adjustments for react-chrono within the .timeline-wrapper
+*/
+
+.timeline-wrapper{
+  height:640px;
+  width:100%;
+  padding:10px;
+  box-sizing:border-box;
+  font-size:14px;
+  --timeline-font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --timeline-title-font-size:18px;
+  --timeline-cardTitle-font-size:15px;
+  --timeline-cardSubtitle-font-size:13px;
+  --timeline-cardText-font-size:12px;
+  --timeline-vertical-title-font-size:16px;
+  --timeline-card-padding: 10px;
+}
+
+/* ensure chrono elements inherit our variables */
+.timeline-wrapper .react-chrono,
+.timeline-wrapper .react-chrono *{
+  font-family: var(--timeline-font-family) !important;
+  font-size:inherit !important;
+  color:inherit !important;
+}
+
+/* small card tweaks */
+.timeline-wrapper .react-chrono .chrono-card{
+  border-radius:10px !important;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.5) !important;
+  padding: 12px !important;
+}
+
+/* titles */
+.timeline-wrapper .react-chrono .chrono-card-title{
+  font-size: var(--timeline-cardTitle-font-size) !important;
+  color:var(--text) !important;
+  font-weight:700 !important;
+}
+.timeline-wrapper .react-chrono .chrono-card-subtitle{
+  font-size:var(--timeline-cardSubtitle-font-size) !important;
+  color: #9aa3ad !important;
+}
+.timeline-wrapper .react-chrono .chrono-card-text{
+  font-size:var(--timeline-cardText-font-size) !important;
+  color:#b1bac4 !important;
+}
+
+/* left date/title */
+.timeline-wrapper .react-chrono .chrono-title{
+  font-size: var(--timeline-vertical-title-font-size) !important;
+  font-weight:700 !important;
+  color:var(--accent) !important;
+}
+
+/* hide default controls when not needed */
+.timeline-wrapper .react-chrono .controls{ display:none !important; }
+
+/* responsive */
+@media(max-width:720px){
+  .timeline-wrapper{ height:520px; }
+  .timeline-wrapper .react-chrono .chrono-card{ max-width:260px !important; }
+}
